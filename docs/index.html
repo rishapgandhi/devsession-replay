@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevSession Replay — Zero-Setup Browser Debugging</title>
+    <meta name="description" content="Capture console, network, errors from any page as shareable debugging artifacts. AI-ready export. Chrome + Firefox extension.">
+    <meta name="keywords" content="browser extension, debugging, devtools, error tracking, chrome extension, firefox addon, developer tools, AI debugging">
+    <meta name="author" content="Rishap Gandhi">
+    <meta property="og:title" content="DevSession Replay — Zero-Setup Browser Debugging">
+    <meta property="og:description" content="Continuous recording. One-click capture. AI-ready debugging context.">
+    <meta property="og:url" content="https://rishapgandhi.github.io/devsession-replay/">
+    <link rel="canonical" href="https://rishapgandhi.github.io/devsession-replay/">
+    <style>
+        :root { --accent: #f97316; --accent-dark: #c2410c; --black: #000; --text-main: #fff; --text-muted: rgba(255,255,255,0.5); --text-body: rgba(255,255,255,0.65); --border: rgba(249,115,22,0.1); }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--black); color: var(--text-main); line-height: 1.6; }
+        a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+        nav { position: fixed; top: 0; width: 100%; padding: 20px 40px; display: flex; justify-content: space-between; align-items: center; z-index: 100; background: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent); }
+        .nav-logo { color: var(--accent); font-weight: 700; letter-spacing: 0.05em; font-size: 18px; }
+        .nav-links { display: flex; gap: 24px; } .nav-links a { color: white; font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; }
+        .hero { min-height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 40px; background: radial-gradient(ellipse at center, rgba(249,115,22,0.06) 0%, transparent 60%); }
+        .emblem { width: 70px; height: 70px; border: 2px solid var(--accent); border-radius: 50%; margin-bottom: 24px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 22px; box-shadow: 0 0 40px rgba(249,115,22,0.15); }
+        .hero h1 { font-size: clamp(36px, 6vw, 56px); font-weight: 600; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px; }
+        .hero p { font-size: 16px; color: var(--text-body); max-width: 50ch; margin: 0 auto 24px; }
+        .badges { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; margin-bottom: 24px; }
+        .badge { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); padding: 4px 12px; border-radius: 20px; font-size: 11px; color: var(--text-muted); }
+        .btn-primary { background: var(--accent); color: #000; padding: 12px 28px; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; border-radius: 4px; display: inline-block; }
+        .btn-ghost { border: 1px solid rgba(255,255,255,0.3); color: #fff; padding: 12px 28px; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; border-radius: 4px; display: inline-block; }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+        .stats { background: linear-gradient(180deg, var(--accent) 0%, var(--accent-dark) 100%); }
+        .stats-grid { max-width: 900px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+        .stat { text-align: center; padding: 40px 20px; border-right: 1px solid rgba(0,0,0,0.15); } .stat:last-child { border: none; }
+        .stat-num { font-size: 42px; font-weight: 700; } .stat-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(0,0,0,0.6); margin-top: 4px; }
+        .section { padding: 80px 40px; }
+        .section h2 { text-align: center; font-size: 32px; font-weight: 500; margin-bottom: 48px; }
+        .red-line { width: 50px; height: 3px; background: var(--accent); margin: 0 auto 20px; }
+        .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; max-width: 1000px; margin: 0 auto; }
+        .feature { padding: 28px; border: 1px solid var(--border); border-radius: 8px; background: rgba(255,255,255,0.02); }
+        .feature h3 { font-size: 16px; margin-bottom: 8px; } .feature p { font-size: 14px; color: var(--text-body); }
+        .install { background: linear-gradient(180deg, #0a0a0a 0%, #0f0800 100%); text-align: center; }
+        .install code { display: block; background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 16px 24px; border-radius: 8px; font-family: monospace; font-size: 14px; max-width: 700px; margin: 0 auto 24px; color: var(--accent); }
+        .cta { background: var(--accent); text-align: center; padding: 60px 40px; }
+        .cta h2 { color: #000; font-size: 28px; margin-bottom: 12px; } .cta p { color: rgba(0,0,0,0.6); margin-bottom: 20px; }
+        .btn-dark { background: #000; color: #fff; padding: 12px 28px; font-weight: 600; font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; border-radius: 4px; display: inline-block; }
+        footer { padding: 60px 40px; border-top: 1px solid var(--border); text-align: center; } footer p { font-size: 11px; color: var(--text-muted); }
+        @media (max-width: 768px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+<nav>
+    <div class="nav-logo">DEVSESSION REPLAY</div>
+    <div class="nav-links">
+        <a href="https://github.com/rishapgandhi/devsession-replay">GitHub</a>
+        <a href="https://github.com/rishapgandhi/devsession-replay/wiki">Wiki</a>
+        <a href="https://github.com/rishapgandhi/devsession-replay/discussions">Discuss</a>
+    </div>
+</nav>
+<section class="hero">
+    <div class="emblem">▶</div>
+    <h1>Zero-Setup<br>Browser Debugging</h1>
+    <p>Continuous recording. One-click capture. Get console, network, and error context as a shareable artifact — or paste straight into AI.</p>
+    <div class="badges"><span class="badge">Chrome MV3</span><span class="badge">Firefox</span><span class="badge">Privacy-First</span><span class="badge">AI-Ready</span></div>
+    <div class="hero-buttons">
+        <a href="https://github.com/rishapgandhi/devsession-replay" class="btn-primary">GitHub Repo</a>
+        <a href="https://github.com/rishapgandhi/devsession-replay/wiki" class="btn-ghost">Documentation</a>
+    </div>
+</section>
+<section class="stats"><div class="stats-grid">
+    <div class="stat"><div class="stat-num">60s</div><div class="stat-label">Buffer Window</div></div>
+    <div class="stat"><div class="stat-num">0%</div><div class="stat-label">Code Changes</div></div>
+    <div class="stat"><div class="stat-num">3</div><div class="stat-label">Export Formats</div></div>
+    <div class="stat"><div class="stat-num">0</div><div class="stat-label">Data Sent</div></div>
+</div></section>
+<section class="section" style="background: linear-gradient(180deg, #000 0%, #0f0800 100%);">
+    <div class="red-line"></div>
+    <h2>Capture Everything. Share Instantly.</h2>
+    <div class="features">
+        <div class="feature"><h3>📝 Console Capture</h3><p>All console.log/warn/error/info with timestamps and stack traces. Color-coded by severity.</p></div>
+        <div class="feature"><h3>🌐 Network Recording</h3><p>Every fetch and XHR — request/response pairs, headers, timing, status codes.</p></div>
+        <div class="feature"><h3>💥 Error Tracking</h3><p>Uncaught exceptions and unhandled promise rejections with full stack traces.</p></div>
+        <div class="feature"><h3>🤖 AI-Ready Export</h3><p>"Copy for AI" formats your debugging context as a structured prompt. Paste into ChatGPT/Claude.</p></div>
+        <div class="feature"><h3>🔒 Privacy Controls</h3><p>Auto-redacts auth headers, cookies, passwords. URL allowlist. All data stays in your browser.</p></div>
+        <div class="feature"><h3>📦 Self-Contained HTML</h3><p>Export as a standalone HTML file — share with teammates without any tools needed to view.</p></div>
+    </div>
+</section>
+<section class="section install">
+    <h2>Get Started</h2>
+    <code>git clone https://github.com/rishapgandhi/devsession-replay && cd devsession-replay && npm install --legacy-peer-deps && npm run dev</code>
+    <p style="color: var(--text-muted); font-size: 13px;">No SDK. No code changes. No account needed.</p>
+</section>
+<section class="cta"><h2>Debug Smarter, Not Harder</h2><p>Stop losing context. Start capturing it.</p><a href="https://github.com/rishapgandhi/devsession-replay" class="btn-dark">Get Started</a></section>
+<footer><p>Built by <a href="https://github.com/rishapgandhi">Rishap Gandhi</a> · MIT License</p></footer>
+</body>
+</html>
